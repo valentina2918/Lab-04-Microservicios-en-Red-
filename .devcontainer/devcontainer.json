@@ -1,0 +1,14 @@
+{
+  "name": "Lab04 — Microservicios en Red",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "service_a",
+  "workspaceFolder": "/workspace",
+  "forwardPorts": [8000, 8001, 80],
+  "portsAttributes": {
+    "8000": { "label": "Servicio A (FastAPI)", "onAutoForward": "notify" },
+    "8001": { "label": "Servicio B (FastAPI)", "onAutoForward": "notify" },
+    "80":   { "label": "Nginx (Proxy)", "onAutoForward": "notify" }
+  },
+  "postCreateCommand": "pip install -r /workspace/service_a/requirements.txt && pip install -r /workspace/service_b/requirements.txt",
+  "remoteUser": "root"
+}
